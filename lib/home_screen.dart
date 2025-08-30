@@ -1,6 +1,9 @@
 import 'package:first_project/result_screen.dart';
 import 'package:flutter/material.dart';
-
+bool isMale = true;
+int age = 26;
+int weight = 60;
+int height = 150;
 class HomeScreen extends StatefulWidget {
 
 
@@ -11,10 +14,7 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  bool isMale = true;
-  int age = 26;
-  int weight = 60;
-  int height = 150;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

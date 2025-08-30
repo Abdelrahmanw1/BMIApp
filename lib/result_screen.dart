@@ -9,11 +9,48 @@ class ResultScreen extends StatefulWidget {
   State<ResultScreen> createState() => _ResultScreenState();
 }
 
+double CalculateBmi(int height, int weight)
+{
+  double heightinmeters = height /100;
+  return weight/(heightinmeters*heightinmeters);
+}
+class BmiResult {
+  final double bmi;
+  late String statusText;
+  late String description;
+  late Color statusColor;
+
+  BmiResult(this.bmi) {
+    _evaluateBmi();
+  }
+
+  void _evaluateBmi() {
+    if (bmi < 18.5) {
+      statusText = "Underweight";
+      description = "You are underweight, try to eat more balanced meals.";
+      statusColor = Colors.orange;
+    } else if (bmi >= 18.5 && bmi < 25) {
+      statusText = "Normal";
+      description = "You have a Normal Body Weight, Good Job.";
+      statusColor = Colors.green;
+    } else if (bmi >= 25 && bmi < 30) {
+      statusText = "Overweight";
+      description = "You are overweight, try to exercise more.";
+      statusColor = Colors.yellow;
+    } else {
+      statusText = "Obese";
+      description = "You are obese, consider consulting a doctor.";
+      statusColor = Colors.red;
+    }
+  }
+}
 class _ResultScreenState extends State<ResultScreen> {
+  BmiResult result = BmiResult(CalculateBmi(height, weight));
   @override
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: AppBar(
+            automaticallyImplyLeading: false,
           title: Text("BMI Calculator"),
         ),
         body: Padding(
@@ -43,19 +80,19 @@ class _ResultScreenState extends State<ResultScreen> {
 
                 children: [
                   SizedBox(height: 58),
-                  Text("Normal", style: TextStyle(
-                    color: Colors.green,
+                  Text(result.statusText, style: TextStyle(
+                    color: result.statusColor,
                     fontSize: 20,
                     fontWeight: FontWeight.bold
                   ),),
                   SizedBox(height: 30),
-                  Text("19.2",style: TextStyle(
+                  Text(CalculateBmi(height, weight).toStringAsFixed(2),style: TextStyle(
                       color: Colors.white,
                       fontSize: 64,
                       fontWeight: FontWeight.bold
                   ),),
                   SizedBox(height: 60),
-                  Text("You Have a Normal Body Weight, Good Job.", style: TextStyle(
+                  Text(result.description, style: TextStyle(
                       color: Colors.white,
                       fontSize: 16,
                       fontWeight: FontWeight.normal
